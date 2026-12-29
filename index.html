@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrega de la web app · EPC Cajicá</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Poppins";src:url(assets/fonts/poppins-800.woff2) format("woff2");font-weight:800}
+@font-face{font-family:"Manrope";src:url(assets/fonts/manrope-var.woff2) format("woff2");font-weight:200 800}
+:root{--ao:#043956;--az:#2484c6;--am:#0a5478;--ve:#8dc63f;--vo:#6ba82c;--na:#ef923b;--ro:#c8372d;--gt:#5b6572;--gc:#f3f7f6;--gb:#e2e9e7;--ti:#14232e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#021e2e;overflow:hidden}
+body{font-family:"Manrope",system-ui,sans-serif;color:var(--ti)}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.s{position:absolute;inset:0;background:#fff;display:none;overflow:hidden;border-radius:6px}
+.s.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:"Poppins",sans-serif;margin:0;line-height:1.12;color:var(--ao)}
+/* encabezado común */
+.top{position:absolute;left:80px;right:80px;top:56px;display:flex;align-items:center;gap:18px}
+.n{width:54px;height:54px;border-radius:50%;background:var(--az);color:#fff;font:700 22px Poppins;display:flex;align-items:center;justify-content:center;flex:none}
+.top h2{font-size:46px;font-weight:800}
+.top .q{margin-left:auto;font:600 15px Poppins;color:var(--vo);letter-spacing:.06em;text-transform:uppercase;text-align:right}
+.logo-s{position:absolute;right:80px;bottom:34px;height:40px;opacity:.9}
+.pie{position:absolute;left:80px;bottom:38px;font-size:15px;color:var(--gt)}
+/* dos columnas */
+.cols{position:absolute;left:80px;right:80px;top:150px;bottom:100px;display:grid;grid-template-columns:560px 1fr;gap:56px;align-items:center}
+.cols.r{grid-template-columns:1fr 520px}
+ol.p{list-style:none;margin:0;padding:0;counter-reset:p}
+ol.p li{counter-increment:p;position:relative;padding:0 0 0 64px;margin:0 0 22px;font-size:25px;line-height:1.38}
+ol.p li::before{content:counter(p);position:absolute;left:0;top:-2px;width:44px;height:44px;border-radius:12px;background:var(--gc);border:2px solid var(--ve);color:var(--ao);font:700 21px Poppins;display:flex;align-items:center;justify-content:center}
+b,.k{color:var(--ao);font-weight:800}
+.k{background:#e8f4fb;border-radius:8px;padding:1px 10px;white-space:nowrap}
+.shot{width:100%;max-height:640px;object-fit:contain;object-position:center;border-radius:14px;box-shadow:0 18px 50px rgba(4,57,86,.22);border:1px solid var(--gb);background:#fff}
+.shot2{display:grid;gap:18px;align-content:center}
+.shot2 .shot{max-height:310px}
+.cap{font-size:15px;color:var(--gt);margin-top:10px;text-align:center}
+.tip{margin-top:26px;background:#f2f9ea;border-left:6px solid var(--ve);border-radius:10px;padding:16px 20px;font-size:21px;line-height:1.4}
+.tip.w{background:#fff5ec;border-color:var(--na)}
+/* portada y cierres */
+.dark{background:var(--ao);color:#fff}
+.dark h1,.dark h2{color:#fff}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.grad{position:absolute;inset:0;background:linear-gradient(100deg,rgba(4,57,86,.97) 35%,rgba(4,57,86,.55))}
+.cover{position:absolute;left:110px;top:120px;right:110px}
+.cover .lg{height:84px;background:#fff;border-radius:18px;padding:10px 18px}
+.eti{display:inline-block;margin-top:56px;font:600 20px Poppins;letter-spacing:.14em;text-transform:uppercase;color:var(--ve)}
+.cover h1{font-size:92px;font-weight:800;margin-top:14px;max-width:1100px}
+.cover h1 span{color:var(--ve)}
+.cover p{font-size:28px;color:#cfe2ee;max-width:980px;margin:26px 0 0;line-height:1.4}
+.meta{position:absolute;left:110px;right:110px;bottom:70px;display:flex;gap:70px;border-top:1px solid rgba(255,255,255,.2);padding-top:24px;font-size:20px}
+.meta span{display:block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#8fb4cc;margin-bottom:4px}
+.ring{position:absolute;right:-180px;top:-180px;width:620px;height:620px;border-radius:50%;border:90px solid rgba(141,198,63,.13)}
+/* tarjetas */
+.grid{position:absolute;left:80px;right:80px;top:170px;display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.c{background:var(--gc);border:1px solid var(--gb);border-radius:18px;padding:28px 28px 26px}
+.c i{display:flex;width:56px;height:56px;border-radius:14px;background:var(--az);color:#fff;align-items:center;justify-content:center;font-style:normal;font-size:28px;margin-bottom:16px}
+.c h3{font-size:25px;margin-bottom:8px}
+.c p{margin:0;font-size:19px;line-height:1.45;color:#33414d}
+.c.v i{background:var(--vo)}.c.o i{background:var(--na)}.c.r i{background:var(--ro)}
+.dark .c{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)}
+.dark .c h3{color:#fff}.dark .c p{color:#cfe2ee}
+/* tabla semana */
+table.t{position:absolute;left:80px;right:80px;top:160px;border-collapse:separate;border-spacing:0 10px;font-size:22px}
+table.t td{background:var(--gc);padding:15px 22px}
+table.t td:first-child{border-radius:12px 0 0 12px;font-weight:800;color:var(--ao)}
+table.t td:last-child{border-radius:0 12px 12px 0;text-align:right;white-space:nowrap}
+.tag{display:inline-block;font:600 15px Poppins;padding:5px 14px;border-radius:30px;background:#e2f1d0;color:#3f6d12}
+.tag.o{background:#fde7d3;color:#9a4f0d}.tag.a{background:#dbeefa;color:#0a5478}
+.model{font-size:18px;line-height:1.5;background:var(--gc);border:1px solid var(--gb);border-radius:14px;padding:20px 24px;color:#26343f}
+.model b{display:block;margin-bottom:6px}
+/* navegación */
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px;z-index:5;opacity:.25;transition:opacity .2s}
+#nav:hover{opacity:1}
+#nav button{background:#0a5478;color:#fff;border:0;border-radius:30px;padding:9px 18px;font:600 14px Poppins;cursor:pointer}
+#cnt{color:#cfe2ee;font:600 14px Poppins;min-width:70px;text-align:center}
+#bar{position:fixed;left:0;top:0;height:5px;background:var(--ve);z-index:6;transition:width .3s}
+@media print{html,body{overflow:visible;background:#fff}#nav,#bar{display:none}#stage{position:static;display:block}#deck{transform:none!important}.s{display:block;position:relative;page-break-after:always;height:900px}}
+@page{size:1600px 900px;margin:0}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage"><div id="deck">
+
+<!-- 1 Portada -->
+<section class="s dark">
+  <img class="bgimg" src="assets/img/cajica-aerea.webp" alt="">
+  <div class="grad"></div><div class="ring"></div>
+  <div class="cover">
+    <img class="lg" src="assets/img/logo-epc.png" alt="EPC Cajicá">
+    <div class="eti">Entrega y capacitación</div>
+    <h1>Su nueva web app, <span>en sus manos</span></h1>
+    <p>Cómo se administra la web app de la EPC en el día a día: Mi cuenta, PQRS y trámites, noticias, avisos, Transparencia, banners y horarios, con las pantallas reales.</p>
+  </div>
+  <div class="meta">
+    <div><span>Entidad</span>Empresa de Servicios Públicos de Cajicá</div>
+    <div><span>Web app</span>epccajica.gov.co</div>
+    <div><span>Fecha</span>29 de diciembre de 2026</div>
+  </div>
+</section>
+
+<!-- 2 Qué reciben -->
+<section class="s">
+  <div class="top"><h2>La web app que la EPC recibe hoy</h2></div>
+  <div class="grid g3">
+    <div class="c"><i>🌐</i><h3>Web app en producción</h3><p>epccajica.gov.co en línea: portal público, servicios al ciudadano y panel de administración en una sola plataforma.</p></div>
+    <div class="c v"><i>👤</i><h3>Mi cuenta</h3><p>El ciudadano ve su facturación, consumo y pagos con los datos de Integra.</p></div>
+    <div class="c o"><i>📨</i><h3>PQRS y trámites</h3><p>Radicado con número, seguimiento del estado y Panel Comercial para responder.</p></div>
+    <div class="c"><i>📂</i><h3>Transparencia</h3><p>Los 13 numerales de la Resolución 1519 de 2020, con sus documentos.</p></div>
+    <div class="c v"><i>📱</i><h3>Instalable en el celular</h3><p>Se instala como app desde el navegador, sin tienda de aplicaciones.</p></div>
+    <div class="c o"><i>📘</i><h3>Panel y documentación</h3><p>Panel Comercial, importador de Integra, esta guía y el Manual de administración.</p></div>
+  </div>
+  <img class="logo-s" src="assets/img/logo-epc.png" alt="">
+</section>
+
+<!-- 3 Semana -->
+<section class="s">
+  <div class="top"><h2>Lo de cada semana, en una mirada</h2></div>
+  <table class="t">
+    <tr><td>Publicar una noticia</td><td>Entradas → Añadir nueva</td><td><span class="tag a">Cada semana</span></td></tr>
+    <tr><td>Aviso de suspensión del servicio</td><td>Noticia «Servicio» + carrusel del Inicio</td><td><span class="tag o">Cuando haya corte</span></td></tr>
+    <tr><td>Atender PQRS y trámites</td><td>Panel Comercial</td><td><span class="tag">Cada día</span></td></tr>
+    <tr><td>Subir un documento a Transparencia</td><td>Medios + Páginas → Transparencia</td><td><span class="tag a">Mes o trimestre</span></td></tr>
+    <tr><td>Cambiar un banner del Inicio</td><td>Páginas → Inicio → Carrusel</td><td><span class="tag a">Según campaña</span></td></tr>
+    <tr><td>Editar textos y horarios</td><td>Páginas → la que corresponda</td><td><span class="tag a">Cuando cambien</span></td></tr>
+    <tr><td>Cargar el corte de Integra</td><td>Integra → Importar corte</td><td><span class="tag">Cada mes</span></td></tr>
+  </table>
+  <img class="logo-s" src="assets/img/logo-epc.png" alt="">
+</section>
+
+<!-- 4 Reglas -->
+<section class="s dark">
+  <div class="ring"></div>
+  <div class="top"><h2>Tres reglas de oro</h2></div>
+  <div class="grid g3" style="top:230px">
+    <div class="c"><i>🔑</i><h3>Cada quien con su usuario</h3><p>Nadie comparte contraseñas ni las escribe en chats o documentos.</p></div>
+    <div class="c v"><i>🧩</i><h3>No se tocan las piezas</h3><p>Plugins, tema, ajustes y actualizaciones los maneja soporte, con respaldo.</p></div>
+    <div class="c o"><i>🗂️</i><h3>Nada se borra</h3><p>Lo que ya no va se pasa a Borrador. Los archivos se quedan en Medios.</p></div>
+  </div>
+</section>
+
+<!-- 5 Entrar -->
+<section class="s">
+  <div class="top"><div class="n">1</div><h2>Entrar al panel</h2><div class="q">Todo el equipo<br>1 minuto</div></div>
+  <div class="cols">
+    <div>
+      <ol class="p">
+        <li>Abra <span class="k">epccajica.gov.co/wp-admin</span> en Chrome o Edge.</li>
+        <li>Escriba su usuario y su contraseña y pulse <b>Acceder</b>.</li>
+        <li>La primera vez cambie la contraseña: <b>Usuarios → Perfil</b>.</li>
+        <li>Al terminar, <b>cierre la sesión</b>.</li>
+      </ol>
+      <div class="tip">Comercial entra por <span class="k">epccajica.gov.co/login</span> y llega directo a su panel.</div>
+    </div>
+    <div class="shot2">
+      <img class="shot" src="assets/capturas/p01-ingreso-produccion.png" alt="Pantalla de ingreso">
+      <img class="shot" src="assets/capturas/m01b-escritorio.jpg" alt="Escritorio">
+    </div>
+  </div>
+</section>
+
+<!-- 6 Roles -->
+<section class="s">
+  <div class="top"><h2>Quién puede hacer qué</h2></div>
+  <div class="grid g4">
+    <div class="c r"><i>★</i><h3>Administrador</h3><p>Todo: usuarios, menús y pie de página. Solo una o dos personas.</p></div>
+    <div class="c"><i>💻</i><h3>Informática</h3><p>Páginas, noticias, medios y el corte de Integra.</p></div>
+    <div class="c v"><i>📣</i><h3>Comunicaciones</h3><p>Páginas, noticias y medios.</p></div>
+    <div class="c o"><i>📨</i><h3>Comercial</h3><p>Revisar y responder PQRS y trámites, y descargar el reporte.</p></div>
+  </div>
+  <div class="tip" style="position:absolute;left:80px;right:80px;top:560px">Si alguien cambia de cargo o se retira, el Administrador le quita el acceso <b>el mismo día</b>: Usuarios → abrir su usuario → «Sin rol para este sitio».</div>
+  <img class="logo-s" src="assets/img/logo-epc.png" alt="">
+</section>
+
+<!-- 7 Noticia -->
+<section class="s">
+  <div class="top"><div class="n">2</div><h2>Publicar una noticia</h2><div class="q">Comunicaciones<br>10 minutos</div></div>
+  <div class="cols">
+    <div>
+      <ol class="p">
+        <li><b>Entradas → Añadir nueva</b>. Escriba título y texto.</li>
+        <li>Si viene de Word, pegue con <span class="k">Ctrl + Mayús + V</span>.</li>
+        <li>Elija la <b>categoría</b>: Servicio, Ambiental o Institucional.</li>
+        <li>Suba la <b>imagen destacada</b>.</li>
+        <li><b>Vista previa</b>, visto bueno y <b>Publicar</b>.</li>
+      </ol>
+    </div>
+    <div class="shot2">
+      <img class="shot" src="assets/capturas/m05-entrada.jpg" alt="Editor de noticias">
+      <img class="shot" src="assets/capturas/p04-noticias.jpg" alt="Noticias en el sitio">
+    </div>
+  </div>
+</section>
+
+<!-- 8 Aviso -->
+<section class="s">
+  <div class="top"><div class="n">3</div><h2>Aviso de suspensión del servicio</h2><div class="q">Comunicaciones<br>15 minutos</div></div>
+  <div class="cols">
+    <div>
+      <ol class="p">
+        <li>Pida 5 datos: <b>servicio, sectores, inicio, regreso y motivo</b>.</li>
+        <li>Publíquelo como noticia de categoría <b>Servicio</b>.</li>
+        <li>Destáquelo en el <b>carrusel del Inicio</b>.</li>
+        <li>Compártalo en Instagram con el mismo enlace.</li>
+        <li>Al volver el servicio, actualice la noticia y quite la diapositiva.</li>
+      </ol>
+    </div>
+    <div class="model"><b>Modelo de título</b>Suspensión programada del servicio de acueducto en [sector] el [día] de [mes]<br><br><b>Modelo de texto</b>La Empresa de Servicios Públicos de Cajicá informa que el [día], desde las [hora] hasta las [hora], se suspenderá el servicio de acueducto en [barrios], por [motivo]. Almacene agua para lo básico y mantenga cerradas las llaves.</div>
+  </div>
+</section>
+
+<!-- 9 PQRS -->
+<section class="s">
+  <div class="top"><div class="n">4</div><h2>Atender PQRS y trámites</h2><div class="q">Comercial<br>Cada día hábil</div></div>
+  <div class="cols">
+    <div>
+      <ol class="p">
+        <li>Entre por <span class="k">epccajica.gov.co/login</span>.</li>
+        <li>Revise los contadores del <b>Panel Comercial</b>.</li>
+        <li>Abra el radicado y cambie el <b>Estado</b>.</li>
+        <li>Escriba la <b>respuesta</b> o adjunte el oficio en PDF.</li>
+        <li>Pulse <b>Actualizar</b>: el ciudadano ve el estado nuevo en su radicado.</li>
+      </ol>
+      <div class="tip w">El reporte CSV trae datos personales: carpeta restringida, nunca por WhatsApp.</div>
+    </div>
+    <div class="shot2">
+      <img class="shot" src="assets/capturas/m08-panel-comercial.jpg" alt="Panel Comercial">
+      <img class="shot" src="assets/capturas/m09-revision-comercial.jpg" alt="Revisión Comercial">
+    </div>
+  </div>
+</section>
+
+<!-- 10 Transparencia -->
+<section class="s">
+  <div class="top"><div class="n">5</div><h2>Subir un documento a Transparencia</h2><div class="q">Informática o Comunicaciones<br>5 minutos</div></div>
+  <div class="cols">
+    <div>
+      <ol class="p">
+        <li>Nombre claro, sin tildes ni espacios: <span class="k">informe-pqrs-2026-t4.pdf</span></li>
+        <li><b>Medios → Añadir nuevo</b> y <b>Copiar URL</b>.</li>
+        <li><b>Páginas → Transparencia</b> → abra el numeral.</li>
+        <li>Agregue una línea: <span class="k">Título | enlace</span></li>
+        <li><b>Actualizar</b> y revise que abra.</li>
+      </ol>
+    </div>
+    <div class="shot2">
+      <img class="shot" src="assets/capturas/m06-transparencia.jpg" alt="Caja de Transparencia">
+      <img class="shot" src="assets/capturas/p05-transparencia.png" alt="Transparencia en el sitio">
+    </div>
+  </div>
+</section>
+
+<!-- 11 Banner -->
+<section class="s">
+  <div class="top"><div class="n">6</div><h2>Cambiar un banner del Inicio</h2><div class="q">Comunicaciones<br>10 minutos</div></div>
+  <div class="cols">
+    <div>
+      <ol class="p">
+        <li><b>Páginas → Inicio → Editar</b>.</li>
+        <li>Abra <b>Carrusel principal</b>: cada elemento es una diapositiva.</li>
+        <li>Cambie textos y botones. <b>Elegir imagen</b> para la foto.</li>
+        <li>Escriba siempre el <b>texto alternativo</b>.</li>
+        <li><b>Actualizar</b> y revise en computador y celular.</li>
+      </ol>
+      <div class="tip">Fotos en JPG de 1600 a 2000 px, entre 150 y 300 KB. Nunca reenviadas por WhatsApp.</div>
+    </div>
+    <div class="shot2">
+      <img class="shot" src="assets/capturas/p02-inicio-carrusel.jpg" alt="Carrusel del Inicio">
+      <img class="shot" src="assets/capturas/m04-carrusel.jpg" alt="Editar carrusel">
+    </div>
+  </div>
+</section>
+
+<!-- 12 Textos -->
+<section class="s">
+  <div class="top"><div class="n">7</div><h2>Editar textos y horarios</h2><div class="q">Comunicaciones<br>5 minutos</div></div>
+  <div class="cols">
+    <div>
+      <ol class="p">
+        <li><b>Páginas</b> → busque la página → <b>Editar</b>.</li>
+        <li>Abra la caja de la sección y escriba.</li>
+        <li><b>Actualizar</b> y revise la página pública.</li>
+      </ol>
+      <div class="tip">Una casilla vacía no borra nada: el sitio vuelve al texto original.</div>
+      <div class="tip w">El horario aparece en <b>4 lugares</b>: pie de página, dos tarjetas de Atención y Contacto. Cámbielo en los cuatro el mismo día.</div>
+    </div>
+    <div class="shot2">
+      <img class="shot" src="assets/capturas/m02-editar-pagina.jpg" alt="Editar página">
+      <img class="shot" src="assets/capturas/p03-pie-horarios.png" alt="Pie con horarios">
+    </div>
+  </div>
+</section>
+
+<!-- 13 Integra -->
+<section class="s">
+  <div class="top"><div class="n">8</div><h2>Cargar el corte de Integra</h2><div class="q">Solo Informática<br>Cada mes</div></div>
+  <div class="cols">
+    <div>
+      <ol class="p">
+        <li><b>Integra → Importar corte</b>. Suba el Excel tal como llega.</li>
+        <li>Pulse <b>Revisar el archivo</b> y lea el resumen.</li>
+        <li>Si todo cuadra, <b>Aplicar este corte</b>. Si no, Descartar.</li>
+        <li>Compruebe en Mi cuenta con una cuenta de prueba.</li>
+      </ol>
+      <div class="tip w">Si los cortes se atrasan, los ciudadanos no pueden registrarse en Mi cuenta. «Restaurar corte anterior» deshace.</div>
+    </div>
+    <div><img class="shot" src="assets/capturas/m10a-importar-corte.jpg" alt="Importar corte"></div>
+  </div>
+</section>
+
+<!-- 14 Ciudadano -->
+<section class="s">
+  <div class="top"><h2>Lo que ve el ciudadano</h2></div>
+  <div class="cols r">
+    <div>
+      <ol class="p">
+        <li>Crea su cuenta con su número de cuenta y una factura reciente.</li>
+        <li>Consulta facturación, consumo y pagos en <b>Mi cuenta</b>.</li>
+        <li>Radica PQRS, incluso de forma anónima, y sigue su número.</li>
+        <li>Instala la web app en su celular como cualquier aplicación.</li>
+      </ol>
+    </div>
+    <div style="display:flex;gap:20px;justify-content:center">
+      <img class="shot" style="max-height:600px;width:auto" src="assets/img/13-crear-cuenta-celular.png" alt="Crear cuenta">
+      <img class="shot" style="max-height:600px;width:auto" src="assets/img/15-login-celular.png" alt="Ingreso">
+    </div>
+  </div>
+</section>
+
+<!-- 15 Caché -->
+<section class="s">
+  <div class="top"><div class="n">9</div><h2>¿Hizo un cambio y no se ve?</h2><div class="q">1 minuto</div></div>
+  <div class="grid g3" style="top:220px">
+    <div class="c"><i>1</i><h3>¿Guardó?</h3><p>Confirme que pulsó <b>Actualizar</b> o <b>Publicar</b>.</p></div>
+    <div class="c v"><i>2</i><h3>Purgue la caché</h3><p>Barra negra superior → ícono de LiteSpeed (el rombo) → <b>Purgar todo</b>.</p></div>
+    <div class="c o"><i>3</i><h3>Recargue</h3><p><b>Ctrl + F5</b>, o abra la página en una ventana de incógnito.</p></div>
+  </div>
+  <img class="logo-s" src="assets/img/logo-epc.png" alt="">
+</section>
+
+<!-- 16 No tocar -->
+<section class="s">
+  <div class="top"><div class="n">10</div><h2>Qué no tocar</h2></div>
+  <div class="grid g4">
+    <div class="c r"><i>🧩</i><h3>Plugins</h3><p>No instalar, activar, desactivar ni actualizar.</p></div>
+    <div class="c r"><i>🎨</i><h3>Tema</h3><p>No cambiar de tema ni abrir el Editor de archivos.</p></div>
+    <div class="c r"><i>🔔</i><h3>Actualizaciones</h3><p>El número rojo se ignora: las hace soporte, probadas antes.</p></div>
+    <div class="c r"><i>⚙️</i><h3>Ajustes</h3><p>Ni enlaces permanentes, ni lectura, ni dirección del sitio.</p></div>
+    <div class="c o"><i>🔗</i><h3>Direcciones</h3><p>No cambiar el enlace de una página: de él dependen las redirecciones.</p></div>
+    <div class="c o"><i>🗑️</i><h3>Borrar</h3><p>No borrar páginas, noticias ni archivos en uso.</p></div>
+    <div class="c o"><i>&lt;/&gt;</i><h3>Código</h3><p>No pegar HTML ni scripts de otros sitios.</p></div>
+    <div class="c o"><i>🐘</i><h3>Archivos pesados</h3><p>Nada de más de 1 MB ni con datos personales.</p></div>
+  </div>
+  <div class="pie">¿Hace falta algo de esto? Escriba a soporte: se hace en minutos y con respaldo.</div>
+</section>
+
+<!-- Copias -->
+<section class="s">
+  <div class="top"><div class="n">11</div><h2>Copias de seguridad</h2></div>
+  <div class="grid g2">
+    <div class="c"><i>☁️</i><h3>Copia completa automática</h3><p>Hostinger guarda copias de archivos y base de datos. Las restaura el titular del hosting o soporte.</p></div>
+    <div class="c v"><i>💾</i><h3>Copia desde el panel</h3><p>UpdraftPlus: antes de un cambio grande, el Administrador pulsa «Hacer una copia de seguridad ahora».</p></div>
+    <div class="c o"><i>📋</i><h3>Respaldo de una lista</h3><p>Antes de reescribir una lista larga de Transparencia, copie su contenido en un documento.</p></div>
+    <div class="c"><i>⏪</i><h3>Revisiones</h3><p>Cada noticia y página guarda sus versiones anteriores: panel derecho → Revisiones.</p></div>
+  </div>
+  <div class="tip w" style="position:absolute;left:80px;right:80px;top:640px">Restaurar una copia completa devuelve todo a una fecha anterior, incluidas las PQRS radicadas. Nunca sin hablar antes con soporte.</div>
+</section>
+
+<!-- Lista -->
+<section class="s">
+  <div class="top"><div class="n">12</div><h2>Lista antes de publicar</h2></div>
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <ol class="p">
+      <li>Ortografía, nombres y cifras revisados.</li>
+      <li>Fotos livianas y con texto alternativo.</li>
+      <li>Cada enlace probado: abre y es el correcto.</li>
+      <li>Revisado en computador y en celular.</li>
+    </ol>
+    <ol class="p" style="counter-reset:p 4">
+      <li>Documento vigente y sin datos personales.</li>
+      <li>Horario o teléfono igual en los cuatro lugares.</li>
+      <li>Anotado qué cambió, quién aprobó y cuándo.</li>
+    </ol>
+  </div>
+  <img class="logo-s" src="assets/img/logo-epc.png" alt="">
+</section>
+
+<!-- FAQ -->
+<section class="s">
+  <div class="top"><div class="n">13</div><h2>Preguntas frecuentes</h2></div>
+  <div class="grid g3" style="top:160px">
+    <div class="c"><h3>Una noticia no sale</h3><p>Revise que esté Publicada, con categoría e imagen destacada.</p></div>
+    <div class="c"><h3>¿Puedo programarla?</h3><p>Sí: en Publicar elija fecha y hora y pulse Programar.</p></div>
+    <div class="c"><h3>Un documento no aparece</h3><p>Revise el formato «Título | enlace» y que esté en el numeral correcto.</p></div>
+    <div class="c v"><h3>Un ciudadano no puede crear su cuenta</h3><p>Debe usar la Referencia de 7 dígitos y el número de factura del recibo. Si la factura es muy nueva, se resuelve con el siguiente corte.</p></div>
+    <div class="c v"><h3>Una PQRS sin datos</h3><p>Es anónima: la persona eligió no identificarse. Estado y respuesta sí quedan.</p></div>
+    <div class="c o"><h3>No puedo entrar</h3><p>«¿Olvidaste tu contraseña?» o el Administrador la restablece. Nunca por chat.</p></div>
+  </div>
+</section>
+
+<!-- Ayuda -->
+<section class="s">
+  <div class="top"><div class="n">14</div><h2>Cómo pedir ayuda</h2></div>
+  <div class="cols">
+    <div>
+      <div class="c" style="margin-bottom:20px"><h3>Dudas de uso</h3><p>Primero esta guía y el Manual; luego, Informática de la EPC.</p></div>
+      <div class="c v" style="margin-bottom:20px"><h3>Fallas</h3><p>Algo se ve roto o da error: Informática escribe a soporte de We Rock por el correo del contrato.</p></div>
+      <div class="c o"><h3>Soporte incluido</h3><p>Fallas de la solución entregada, hasta junio de 2027. Desarrollos nuevos se acuerdan aparte.</p></div>
+    </div>
+    <div>
+      <h3 style="font-size:30px;margin-bottom:20px">Qué incluir en el mensaje</h3>
+      <ol class="p">
+        <li>La dirección de la página donde pasa.</li>
+        <li>Qué esperaba y qué pasó.</li>
+        <li>Una captura: <span class="k">Windows + Mayús + S</span></li>
+        <li>Fecha, hora y usuario. <b>Nunca la contraseña.</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 17 Práctica -->
+<section class="s">
+  <div class="top"><h2>Ahora ustedes: práctica en el entorno de pruebas</h2></div>
+  <div class="grid g3" style="top:180px">
+    <div class="c"><i>1</i><h3>Una noticia</h3><p>Publiquen una noticia de prueba con foto y categoría.</p></div>
+    <div class="c v"><i>2</i><h3>Un aviso</h3><p>Armen un aviso de suspensión y destáquenlo en el carrusel.</p></div>
+    <div class="c o"><i>3</i><h3>Una PQRS</h3><p>Respondan la PQRS «PRUEBA capacitación» y cambien su estado.</p></div>
+    <div class="c"><i>4</i><h3>Un documento</h3><p>Suban un PDF a un numeral de Transparencia.</p></div>
+    <div class="c v"><i>5</i><h3>Un horario</h3><p>Cambien un texto y miren cómo queda en el sitio.</p></div>
+    <div class="c o"><i>✓</i><h3>Sin miedo</h3><p>Es el entorno de pruebas: nada de lo que hagan sale al público.</p></div>
+  </div>
+  <div class="pie">staging.epccajica.com · la misma web app, solo para practicar</div>
+</section>
+
+<!-- 18 Cierre -->
+<section class="s dark">
+  <img class="bgimg" src="assets/img/estacion-bombeo.jpg" alt="">
+  <div class="grad"></div><div class="ring"></div>
+  <div class="cover" style="top:150px">
+    <div class="eti" style="margin-top:0">Soporte</div>
+    <h1 style="font-size:78px">La web app de la EPC, <span>lista para crecer</span></h1>
+    <p>Gracias por el trabajo en equipo. Estamos para acompañarlos: soporte de la solución entregada hasta junio de 2027.</p>
+  </div>
+  <div class="meta">
+    <div><span>Guía práctica</span>PDF de 20 páginas</div>
+    <div><span>Referencia completa</span>Manual de administración</div>
+    <div><span>Desarrollo</span>We Rock · David Higuera</div>
+  </div>
+</section>
+
+</div></div>
+
+<div id="nav"><button id="prev" aria-label="Anterior">←</button><span id="cnt"></span><button id="next" aria-label="Siguiente">→</button><button id="fs">Pantalla completa</button></div>
+<script>
+(function(){
+  var S=[].slice.call(document.querySelectorAll('.s')),i=0,deck=document.getElementById('deck');
+  function fit(){var k=Math.min(innerWidth/1600,innerHeight/900);deck.style.transform='scale('+k+')';}
+  function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.classList.toggle('on',j===i)});
+    document.getElementById('cnt').textContent=(i+1)+' / '+S.length;document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+  addEventListener('resize',fit);fit();
+  addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}
+    if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}
+    if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);if(e.key==='f'||e.key==='F')fs();});
+  document.getElementById('next').onclick=function(){go(i+1)};document.getElementById('prev').onclick=function(){go(i-1)};
+  function fs(){var d=document.documentElement;if(!document.fullscreenElement){d.requestFullscreen&&d.requestFullscreen()}else{document.exitFullscreen()}}
+  document.getElementById('fs').onclick=fs;
+  document.getElementById('stage').addEventListener('click',function(e){if(e.target.closest('#nav'))return;go(e.clientX>innerWidth/3?i+1:i-1)});
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x0=null});
+  var h=parseInt(location.hash.slice(1),10);go(h?h-1:0);
+})();
+</script>
+</body>
+</html>
